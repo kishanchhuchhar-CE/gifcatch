@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GIF Catch</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#111318">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#111318;color:#eee;padding:16px 16px 40px}
+h1{margin:0 0 12px;font-size:22px}button,.btn{font:inherit;background:#2a2e38;color:#eee;border:0;border-radius:10px;padding:10px 14px;cursor:pointer}
+.main{background:#6d5dfc;display:block;width:100%;text-align:center;margin:8px 0}
+nav{display:flex;gap:8px;margin-bottom:12px}nav button{flex:1}nav button.on{background:#6d5dfc}
+input[type=text],input[type=password]{width:100%;padding:10px;border-radius:10px;border:1px solid #444;background:#1b1e26;color:#eee;margin:4px 0 12px;font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips .on{background:#6d5dfc}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{position:relative;background:#1b1e26;border-radius:10px;overflow:hidden}
+.card img{width:100%;display:block}.card button{width:100%;border-radius:0;padding:8px}
+.badge{position:absolute;top:6px;left:6px;background:#18a558;border-radius:6px;padding:2px 8px;font-size:13px}
+#crop{max-width:60%;display:block;margin:8px auto;border-radius:10px}.note{color:#aab;font-size:14px}[hidden]{display:none!important}
+</style></head><body>
+<h1>GIF Catch</h1>
+<nav><button data-tab="find" class="on">Find</button><button data-tab="mine">My GIFs</button><button data-tab="set">Settings</button></nav>
+<section id="find">
+ <label class="btn main">Choose screenshot<input id="file" type="file" accept="image/*" hidden></label>
+ <p class="note">Or take a screenshot, tap Share, and pick GIF Catch.</p>
+ <p id="status"></p><img id="crop" alt="" hidden>
+ <div id="chips" class="chips"></div>
+ <button id="keep" class="main" hidden>Not here? Save the picture</button>
+ <div id="results" class="grid"></div>
+ <p class="note"><b>Powered By GIPHY</b></p>
+</section>
+<section id="mine" hidden>
+ <h3>GIPHY GIFs</h3><div id="gifs" class="grid"></div><p class="note"><b>Powered By GIPHY</b></p>
+ <h3>My pictures</h3><div id="pics" class="grid"></div>
+</section>
+<section id="set" hidden>
+ <label>GIPHY API key<input id="gkey" type="password"></label>
+ <label>Gemini API key<input id="akey" type="password"></label>
+ <label>AI model<input id="model" type="text"></label>
+ <button id="saveset" class="main">Save settings</button>
+ <p class="note">Keys stay on this phone. Your screenshot is sent to Google's AI. On the free plan Google may use it to improve its products, so don't share private chats.</p>
+</section>
+<script src="app.js"></script></body></html>
